@@ -10,6 +10,11 @@ jobs:
           name: Rendre gradlew executable
           command: chmod +x gradlew
       - run:
+          name: Lancer les tests unitaires
+          command: ./gradlew testDebugUnitTest
+      - store_test_results:
+          path: app/build/test-results/testDebugUnitTest
+      - run:
           name: Construire l'APK
           command: ./gradlew assembleDebug
       - store_artifacts:
